@@ -30,7 +30,6 @@ h3. Methods Overview
 * `post_forum_message`: Posts a message to a specific forum topic.
 * `get_user_messages`: Gets messages from a specific user.
 * `get_user_forums_posts`: Gets all forum posts made by a user.
-* `delete_forum_message`: Deletes a forum message by its ID.
 * `report_forum_topic`: Reports a forum topic for violating the community guidelines.
 * `report_project`: Reports a Scratch project for violating community guidelines.
 * `change_signature`: Changes the user's signature.
