@@ -61,7 +61,7 @@ Here’s how to get started with ScratchSync.
    .. code:: python
 
       client = ScratchClient()
-      client.login(username="your_username", password="your_password")
+      client._login("your_username", "your_password")
 
    Replace `"your_username"` and `"your_password"` with your actual Scratch credentials.
 
