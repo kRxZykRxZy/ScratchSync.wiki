@@ -127,7 +127,7 @@ API Overview
 The ScratchSync API provides the following methods:
 
 1. **User Authentication**
-   - `login(username, password)`: Logs in to Scratch with the provided username and password.
+   - `_login(username, password)`: Logs in to Scratch with the provided username and password.
    - `logout()`: Logs out of Scratch and clears session cookies.
 
 2. **User Data**
