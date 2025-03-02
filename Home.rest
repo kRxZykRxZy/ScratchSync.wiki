@@ -1,0 +1,190 @@
+==================
+ScratchSync Library
+==================
+
+ScratchSync is a Python library for interacting with Scratch projects, users, and forums programmatically. With this library, you can easily automate tasks on the Scratch platform, such as posting messages in forums, retrieving user profiles, and interacting with Scratch projects.
+
+Features
+========
+
+1. **User Authentication**  
+   - Log in to your Scratch account and manage sessions.
+
+2. **User Data**  
+   - Fetch user profiles, their projects, followers, and following.
+   - Retrieve all forum posts made by a user.
+
+3. **Forum Interaction**  
+   - Get a list of forum topics from a category.
+   - Post messages to forum topics.
+   - Delete forum messages and report forum topics.
+
+4. **Project Interaction**  
+   - Fetch the total number of projects a user has.
+   - Retrieve details of all a user’s projects.
+   - Get project statistics like views, loves, and favorites.
+   - Set and retrieve cloud variables from projects.
+
+5. **Cloud Data**  
+   - Get and set cloud variables for projects.
+
+Installation
+============
+
+You can easily install the ScratchSync library from PyPI using pip.
+
+To install **ScratchSync** via pip:
+
+.. code:: bash
+
+   pip install ScratchSync
+
+Once installed, you can start using the library to interact with Scratch.
+
+Basic Usage
+============
+
+Here’s how to get started with ScratchSync.
+
+1. **Importing the Library**
+
+   Import `ScratchSync` to use its features:
+
+   .. code:: python
+
+      from scratchsync import ScratchClient
+
+2. **Logging In**
+
+   First, create a `ScratchClient` object and log in using your Scratch credentials:
+
+   .. code:: python
+
+      client = ScratchClient()
+      client.login(username="your_username", password="your_password")
+
+   Replace `"your_username"` and `"your_password"` with your actual Scratch credentials.
+
+3. **Fetching User Data**
+
+   Fetch data related to a user, such as their profile, projects, or forum posts.
+
+   - Get user profile:
+   
+     .. code:: python
+
+        user_profile = client.get_user_profile("username")
+        print(user_profile)
+
+   - Get user’s project count:
+
+     .. code:: python
+
+        project_count = client.get_project_count("username")
+        print(f"Total Projects: {project_count}")
+
+4. **Interacting with Forum Topics**
+
+   - Get forum topics from a specific category:
+
+     .. code:: python
+
+        topics = client.get_forum_topics(category_id=4)
+        print(topics)
+
+   - Post a message to a forum topic:
+
+     .. code:: python
+
+        success = client.post_forum_message(topic_id=652178, message="This is my post!")
+        print("Post successful:", success)
+
+5. **Working with Projects**
+
+   - Get project stats (views, loves, favorites):
+
+     .. code:: python
+
+        project_stats = client.get_project_stats(project_id=123456)
+        print(project_stats)
+
+   - Set a cloud variable for a project:
+
+     .. code:: python
+
+        client.set_var(project_id=123456, var_name="score", value=10)
+
+   - Get a cloud variable for a project:
+
+     .. code:: python
+
+        score = client.get_var(project_id=123456, var_name="score")
+        print(score)
+
+API Overview
+============
+
+The ScratchSync API provides the following methods:
+
+1. **User Authentication**
+   - `login(username, password)`: Logs in to Scratch with the provided username and password.
+   - `logout()`: Logs out of Scratch and clears session cookies.
+
+2. **User Data**
+   - `get_user_profile(username)`: Retrieves profile data of the user.
+   - `get_user_forums_posts(user_id)`: Fetches forum posts by a specific user.
+
+3. **Forum Interaction**
+   - `get_forum_topics(category_id)`: Retrieves a list of forum topics from a specific category.
+   - `post_forum_message(topic_id, message)`: Posts a message to a forum topic.
+   - `delete_forum_message(message_id)`: Deletes a forum message by its ID.
+   - `report_forum_topic(topic_id)`: Reports a forum topic.
+
+4. **Project Interaction**
+   - `get_project_count(user_id)`: Retrieves the total number of projects a user has.
+   - `get_project_stats(project_id)`: Fetches the statistics of a project.
+   - `set_var(project_id, var_name, value)`: Sets a cloud variable for a project.
+   - `get_var(project_id, var_name)`: Retrieves the value of a cloud variable for a project.
+
+Examples
+========
+
+1. **Login and Get User Profile**
+
+   .. code:: python
+
+      from scratchsync import ScratchClient
+
+      client = ScratchClient()
+      client.login("your_username", "your_password")
+
+      user_profile = client.get_user_profile("username")
+      print(user_profile)
+
+2. **Post a Message to a Forum**
+
+   .. code:: python
+
+      client = ScratchClient()
+      client.login("your_username", "your_password")
+
+      success = client.post_forum_message(topic_id=652178, message="This is a test message!")
+      print("Post successful:", success)
+
+3. **Fetch Project Stats**
+
+   .. code:: python
+
+      client = ScratchClient()
+      client.login("your_username", "your_password")
+
+      stats = client.get_project_stats(project_id=123456)
+      print("Project Stats:", stats)
+
+Conclusion
+==========
+
+ScratchSync is a simple and efficient way to interact with Scratch using Python. You can automate tasks such as posting messages, managing user data, and interacting with Scratch projects and forums.
+
+For more details, feel free to check out the repository or contribute to the project.
+
